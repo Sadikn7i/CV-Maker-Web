@@ -1,0 +1,201 @@
+:root {
+    /* Control Panel Variables */
+    --primary-color: #f4f4f4;
+    --border-color: #ddd;
+    --shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+    /* Dynamic CV Variables controlled by JS */
+    --base-font-size: 11pt;
+    --base-line-height: 1.4;
+    --base-entry-spacing: 1.5rem;
+    --main-title-color: #000000;
+    --section-title-color: #000000;
+    --main-title-font: 'Times New Roman', serif;
+    --body-font: 'Times New Roman', serif;
+    --base-title-font-size: 2.8rem;
+    --base-section-title-font-size: 1.1rem;
+    --text-color: #333;
+}
+body {
+    font-family: var(--body-font);
+    margin: 0;
+    background-color: var(--primary-color);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+.main-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+/* --- Control Panel --- */
+.control-panel { width: 45%; max-width: 700px; padding: 20px; background-color: #fff; overflow-y: auto; border-right: 1px solid var(--border-color); }
+.form-header { text-align: center; }
+.global-controls { display: flex; gap: 10px; margin-bottom: 20px; }
+.global-controls select, .global-controls .button { flex-grow: 1; }
+.control-section { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 15px; padding: 15px; }
+.control-section h3 { margin-top: 0; }
+.format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: center;}
+.format-item label { font-size: 0.9em; margin-bottom: 5px; display: block; }
+input[type="range"], input[type="color"], select { width: 100%; }
+.entry-item { border: 1px dashed var(--border-color); padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+label { font-weight: 600; display: block; margin-bottom: 5px; font-size: 0.9em; }
+input[type="text"], textarea { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid var(--border-color); box-sizing: border-box; }
+textarea { min-height: 80px; resize: vertical; }
+.button { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.btn-primary { background-color: #007bff; color: white; }
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-danger { background-color: #dc3545; color: white; font-size: 0.8em; padding: 5px 8px; display: block; width: 100%; margin-top: 5px;}
+.btn-copy { background-color: #17a2b8; color: white; }
+.btn-add-entry { background-color: #28a745; color: white; display: block; width: 100%; margin-top: 10px; }
+
+
+/* --- Preview Panel Styles --- */
+.preview-panel { flex-grow: 1; padding: 20px; overflow-y: auto; background-color: #e9eef2; }
+.cv-paper {
+    background-color: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    box-shadow: var(--shadow);
+    padding: 20mm; 
+    box-sizing: border-box;
+    font-size: var(--base-font-size);
+    line-height: var(--base-line-height);
+    color: var(--text-color);
+}
+
+/* HEADER AND PHOTO STYLES MODIFIED */
+
+.cv-header {
+  display: flex;
+  align-items: center;        /* vertically align photo + text */
+  justify-content: flex-start;/* keep them grouped at the left */
+  gap: 2rem;                  /* space between photo and text */
+  margin-bottom: 2rem;
+  text-align: left;           /* ensures text doesn't center */
+}
+
+.photo-container {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;             /* photo won’t shrink */
+  margin: 0;                  /* remove the auto margin */
+}
+
+#cv-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee;
+  display: block;             /* always show if src is set */
+}
+
+.header-content {
+  flex-grow: 1;               /* takes the rest of the row */
+}
+
+#cv-name {
+  font-size: var(--base-title-font-size);
+  margin: 0 0 0.5rem 0;
+  font-weight: bold;
+  color: var(--main-title-color);
+  font-family: var(--main-title-font, Arial, sans-serif);
+  letter-spacing: 1px;
+  text-align: left;           /* keep name aligned with contact info */
+}
+
+.contact-info { 
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: flex-start; 
+  gap: 1rem; 
+  font-size: 0.9em; 
+}
+
+
+
+
+
+
+
+
+
+/* NEW STYLES ADDED FOR PHOTO LAYOUT */
+/* Find this rule */
+.header-content {
+    flex-grow: 1;
+}
+
+/* And change it to this */
+.header-content {
+    flex-grow: 1;
+    text-align: center; /* Add this line */
+}
+
+
+/* END OF NEW/MODIFIED STYLES */
+
+.contact-item { display: flex; align-items: center; gap: 0.5em; }
+.contact-item img { width: 14px; height: 14px; }
+.contact-info a { color: var(--text-color); text-decoration: none; }
+.contact-info a:hover { text-decoration: underline; }
+
+.cv-section { 
+    margin-bottom: 1.5rem; 
+    page-break-before: auto;
+}
+.cv-section h2 {
+    font-size: var(--base-section-title-font-size);
+    font-weight: bold;
+    color: var(--section-title-color);
+    font-family: var(--body-font);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1.5px solid #333;
+}
+
+/* --- PDF/CV Entry Layout --- */
+.cv-entry {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--base-entry-spacing);
+    page-break-inside: avoid;
+}
+
+.cv-entry td {
+    vertical-align: top;
+    padding: 0;
+}
+
+.entry-content-cell {
+    width: 70%;
+}
+
+.entry-details-cell {
+    width: 30%;
+    text-align: right;
+}
+
+.entry-title { font-weight: bold; margin-bottom: 0.1rem; font-size: 1.05em;}
+.entry-subtitle { margin-bottom: 0.25rem; }
+.entry-description ul {
+    padding-left: 1.2rem;
+    margin: 0.25rem 0 0 0;
+    list-style-type: disc;
+}
+.entry-description li { margin-bottom: 0.1rem; }
+
+/* --- RULE FOR PROJECT LINKS --- */
+.entry-title a {
+    color: #007bff; /* This makes the link blue */
+    text-decoration: none;
+}
+.entry-title a:hover {
+    text-decoration: underline;
+}

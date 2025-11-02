@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="control-panel">
+            <div class="form-header">
+                <h1>CV Builder</h1>
+                <div class="global-controls">
+                    <button id="download-pdf" class="button btn-primary">Download PDF</button>
+                    <button id="copy-text" class="button btn-copy">Copy as Text</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Profile Picture</h3>
+                <input type="file" id="image-upload" accept="image/*">
+            </div>
+
+            <div class="control-section">
+                <h3>Formatting Options</h3>
+                <div class="format-grid">
+                    <div class="format-item">
+                        <label for="main-title-size-slider">Main Title Size: <span id="main-title-size-value">2.8rem</span></label>
+                        <input type="range" id="main-title-size-slider" min="2" max="5" step="0.1" value="2.8">
+                    </div>
+                    <div class="format-item">
+                        <label for="section-title-size-slider">Section Title Size: <span id="section-title-size-value">1.1rem</span></label>
+                        <input type="range" id="section-title-size-slider" min="0.8" max="2" step="0.05" value="1.1">
+                    </div>
+                    <div class="format-item">
+                        <label for="font-size-slider">Body Font Size: <span id="font-size-value">11pt</span></label>
+                        <input type="range" id="font-size-slider" min="8" max="14" step="0.5" value="11">
+                    </div>
+                    <div class="format-item">
+                        <label for="line-height-slider">Line Spacing: <span id="line-height-value">1.4</span></label>
+                        <input type="range" id="line-height-slider" min="1.0" max="2.0" step="0.1" value="1.4">
+                    </div>
+                    <div class="format-item">
+                        <label for="entry-spacing-slider">Entry Spacing: <span id="entry-spacing-value">1.5rem</span></label>
+                        <input type="range" id="entry-spacing-slider" min="0.5" max="3" step="0.1" value="1.5">
+                    </div>
+                     <div class="format-item">
+                        <label for="main-title-color-picker">Main Title Color</label>
+                        <input type="color" id="main-title-color-picker" value="#000000">
+                    </div>
+                    <div class="format-item">
+                        <label for="section-title-color-picker">Section Title Color</label>
+                        <input type="color" id="section-title-color-picker" value="#000000">
+                    </div>
+                    <div class="format-item">
+                        <label for="main-title-font-select">Main Title Font</label>
+                        <select id="main-title-font-select">
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="'Helvetica', sans-serif">Helvetica</option>
+                            <option value="'Garamond', serif">Garamond</option>
+                            <option value="'Georgia', serif">Georgia</option>
+                        </select>
+                    </div>
+                     <div class="format-item">
+                        <label for="section-title-font-select">Body & Section Font</label>
+                        <select id="section-title-font-select">
+                           <option value="'Times New Roman', serif">Times New Roman</option>
+                           <option value="'Helvetica', sans-serif">Helvetica</option>
+                            <option value="'Garamond', serif">Garamond</option>
+                            <option value="'Georgia', serif">Georgia</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+             <div class="control-section">
+                <h3>Add New Section</h3>
+                <div class="global-controls">
+                    <select id="add-section-select">
+                        <option value="" disabled selected>-- Choose a section --</option>
+                        <option value="custom">Standard Section</option>
+                        <option value="portfolio">Research/Projects Section</option>
+                    </select>
+                    <button id="add-section-btn" class="button btn-secondary">Add</button>
+                </div>
+            </div>
+
+            <div id="form-container">
+                </div>
+        </div>
+
+        <div class="preview-panel">
+            <div class="cv-paper" id="cv-preview">
+                <header class="cv-header">
+                    <div class="photo-container">
+                        <img id="cv-photo" src="" alt="Profile Photo">
+                    </div>
+                    <div class="header-content">
+                        <h1 id="cv-name">SADIK ADEN DIRIR</h1>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <img src="location.png" alt="Location Icon">
+                                <span>Nagoya, Aichi, Japan</span>
+                            </div>
+                            <div class="contact-item">
+                                <img src="email.png" alt="Email Icon">
+                                <span>sadikaden1999@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <img src="phone-call.png" alt="Phone Icon">
+                                <span>(+81) 07022350824</span>
+                            </div>
+                            <div class="contact-item">
+                                <img src="internet.png" alt="Website Icon">
+                                <a href="https://www.linkedin.com/in/sadik-aden-a24440385/">https://www.linkedin.com/in/sadik-aden-a24440385/</a>
+                            </div>
+                            <div class="contact-item">
+                                <img src="github.png" alt="GitHub Icon">
+                                <a href="https://github.com/Sadikn7i">https://github.com/Sadikn7i</a>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <main id="cv-sections-container">
+                    </main>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
